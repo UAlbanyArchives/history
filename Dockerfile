@@ -1,9 +1,9 @@
-FROM ruby:3.3.4-slim-bookworm AS builder
+FROM ruby:3.4-slim-bookworm AS builder
 
 ENV RAILS_ENV=production
 
 # Install dependencies
-RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs pkg-config
+RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs pkg-config libyaml-dev
 # The regular apt install yarn isn't as up to date as we need
 RUN curl -fsSL https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
     echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
@@ -39,7 +39,7 @@ RUN --mount=type=secret,id=master_key \
     rm /app/config/master.key
 
 # Final image
-FROM ruby:3.3.4-slim-bookworm
+FROM ruby:3.4-slim-bookworm
 
 # Install dependencies
 RUN apt-get update -qq && \
@@ -50,6 +50,7 @@ RUN apt-get update -qq && \
       git \
       cron \
       pkg-config \
+      libyaml-dev \
       curl && \
     update-ca-certificates && \
     rm -rf /var/lib/apt/lists/*

@@ -75,5 +75,5 @@ Rails.application.configure do
   # config.action_cable.disable_request_forgery_protection = true
   
   
-  config.hosts << "lib-arcweb-p101.lib.albany.edu"
+  config.hosts << "aspace-dev.library.albany.edu:3000"
 end

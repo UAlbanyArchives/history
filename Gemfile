@@ -1,12 +1,12 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.3.4'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 7.2.3.1'
 # Use sqlite3 as the database for Active Record
-gem 'sqlite3', '~> 1.7'
+gem 'sqlite3', '~> 2.1'
 # Use Puma as the app server
 gem 'puma', '~> 6.4'
 # Use SCSS for stylesheets
@@ -50,7 +50,7 @@ group :test do
 end
 
 # Customizations
-gem 'blacklight', '~> 8.0'
+gem 'blacklight', '~> 9.2.1'
 gem 'blacklight_range_limit', '~> 9.0'
 gem "font-awesome-sass", '~> 5.15'
 # This could be trouble, I dunno how supported it is https://github.com/nono/HTML-Truncator
@@ -80,5 +80,5 @@ end
 gem 'rsolr', '>= 1.0', '< 3'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'jquery-rails'
-
+gem "json", "~> 2.10"
 
