@@ -1,7 +1,7 @@
 PATH
   remote: /grenander
   specs:
-    grenander (2.0.0)
+    grenander (3.0.0)
       d3-rails
       font-awesome-sass (~> 5.15)
       jquery-rails

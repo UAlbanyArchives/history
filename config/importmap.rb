@@ -3,7 +3,6 @@
 pin "application"
 pin "@popperjs/core", to: "https://ga.jspm.io/npm:@popperjs/core@2.11.6/dist/umd/popper.min.js"
 pin "bootstrap", to: "https://ga.jspm.io/npm:bootstrap@5.3.2/dist/js/bootstrap.js"
-pin "blacklight", to: "blacklight/index.js"
 pin "blacklight-range-limit", to: "blacklight-range-limit/index.js"
 pin "grenander/search_sources_menu", to: "grenander/search_sources_menu.js"
 
