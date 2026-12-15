@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.3.1'
+gem 'rails', '~> 8.1.3'
 # Use sqlite3 as the database for Active Record
 gem 'sqlite3', '~> 2.1'
 # Use Puma as the app server
@@ -14,7 +14,7 @@ gem 'sassc-rails', '~> 2.1'
 # Use Terser as compressor for JavaScript assets
 gem 'terser', '~> 1.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 2.5'
+gem 'jbuilder', '~> 2.13'
 # Use Redis adapter to run Action Cable in production
 # gem 'redis', '~> 4.0'
 # Use ActiveModel has_secure_password
