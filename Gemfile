@@ -51,7 +51,7 @@ end
 
 # Customizations
 gem 'blacklight', '~> 9.2.1'
-gem 'blacklight_range_limit', '~> 9.0'
+gem 'blacklight_range_limit', '~> 9.3.0'
 gem "font-awesome-sass", '~> 5.15'
 # This could be trouble, I dunno how supported it is https://github.com/nono/HTML-Truncator
 gem 'truncate_html'
