@@ -16,25 +16,26 @@ module ApplicationHelper
 		end
 	end
 
-	def decade_counter(search_path, decade_start, decade_end)
+	def decade_counts
+	  Rails.cache.fetch("history_decade_counts", expires_in: 24.hours) do
+	    response = Blacklight.default_index.connection.get(
+	      'select',
+	      params: {
+	        q: '*:*',
+	        rows: 0,
+	        'facet': true,
+	        'facet.range': 'date_range_isim',
+	        'f.date_range_isim.facet.range.start': 1840,
+	        'f.date_range_isim.facet.range.end': 2030,
+	        'f.date_range_isim.facet.range.gap': 10
+	      }
+	    )
 
-		uri = URI('https://archives.albany.edu/history/catalog.json' + search_path)
-		#raise uri.path
+	    counts = response.dig('facet_counts', 'facet_ranges',
+	                          'date_range_isim', 'counts')
 
-		req = Net::HTTP::Get.new(uri)
-
-		res = Net::HTTP.start(
-			uri.host, uri.port, 
-			:use_ssl => uri.scheme == 'https', 
-			:verify_mode => OpenSSL::SSL::VERIFY_NONE) do |https|
-			https.request(req)
-		end
-
-		#response = Net::HTTP.get(url)
-		res = JSON.parse(res.body)
-		puts res["meta"]["pages"]["total_count"]
-		
-		return res["meta"]["pages"]["total_count"]
+	    Hash[*counts]
+	  end
 	end
 
 	def transform_url(original_url)

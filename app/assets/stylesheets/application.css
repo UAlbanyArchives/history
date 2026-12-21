@@ -103,6 +103,14 @@ iframe#pdfViewer, .uv {
 	}
 }
 
+.decade-card .list-group {
+  --bs-list-group-bg: #fff;
+}
+
+.decade-card .list-group-item {
+  border-radius: 0;
+}
+
 .document {
 	border-bottom: 1px solid #ccc;
     padding-bottom: 20px;
