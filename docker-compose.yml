@@ -1,6 +1,6 @@
 services:
   history:
-    image: ruby:3.3.4-slim-bookworm
+    image: ruby:3.4-slim-bookworm
     container_name: history-dev
     ports:
       - '3000:3000'
@@ -12,7 +12,7 @@ services:
       - GRENANDER_PATH=/grenander
     command: >
       bash -c "apt update &&
-              apt install -y build-essential apt-utils git nodejs pkg-config &&
+              apt install -y build-essential apt-utils git nodejs pkg-config libyaml-dev &&
               cd /app &&
               gem install bundler &&
               bundle install &&

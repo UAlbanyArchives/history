@@ -1,16 +1,20 @@
 <% # container for a single doc -%>
-<div class="doc-container">
-    <% if counter = document_counter_with_offset(document_counter) %>
-        <span class="document-counter">
-        <%= t('blacklight.search.documents.counter', counter: counter) %>
-        </span>
-    <% end %>
+<% view_config = local_assigns[:view_config] || blacklight_config.view_config(document_index_view_type, action_name: action_name) %>
 
-    <article class="document card <%= render_document_class document %> document-position-<%= document_counter%> " data-document-counter="<%= document_counter %>" itemscope itemtype="<%= document.itemtype %>">
-    <%= render_document_partials document,
-        blacklight_config.view_config(document_index_view_type).partials,
-        document_counter: document_counter,
-        document_path: solr_document_path(document),
-        document_link_params: document_link_params(document, {:counter => counter}) %>
-    </article>
+<% document_component = view_config.document_component %>
+<% counter = document_counter_with_offset(document_counter) %>
+
+<div class="doc-container">
+  <% if counter %>
+    <span class="document-counter">
+      <%= t('blacklight.search.documents.counter', counter: counter) %>
+    </span>
+  <% end %>
+  
+  <% component = document_component.new(document: document_presenter(document),counter: counter, partials: view_config&.partials, classes: ['card']) %>
+  <% component.with_body do %>
+    <%= render partial: 'catalog/index', locals: { document: document, document_counter: document_counter } %>
+  <% end %>
+  
+  <%= render component %>
 </div>

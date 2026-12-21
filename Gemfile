@@ -1,12 +1,12 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.3.4'
+ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 8.1.3'
 # Use sqlite3 as the database for Active Record
-gem 'sqlite3', '~> 1.7'
+gem 'sqlite3', '~> 2.1'
 # Use Puma as the app server
 gem 'puma', '~> 6.4'
 # Use SCSS for stylesheets
@@ -14,7 +14,7 @@ gem 'sassc-rails', '~> 2.1'
 # Use Terser as compressor for JavaScript assets
 gem 'terser', '~> 1.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 2.5'
+gem 'jbuilder', '~> 2.13'
 # Use Redis adapter to run Action Cable in production
 # gem 'redis', '~> 4.0'
 # Use ActiveModel has_secure_password
@@ -50,8 +50,8 @@ group :test do
 end
 
 # Customizations
-gem 'blacklight', '~> 8.0'
-gem 'blacklight_range_limit', '~> 9.0'
+gem 'blacklight', '~> 9.2.1'
+gem 'blacklight_range_limit', '~> 9.3.0'
 gem "font-awesome-sass", '~> 5.15'
 # This could be trouble, I dunno how supported it is https://github.com/nono/HTML-Truncator
 gem 'truncate_html'
@@ -67,7 +67,7 @@ grenander_path = ENV["GRENANDER_PATH"]
 if grenander_path && !grenander_path.empty?
   gem 'grenander', path: grenander_path
 else
-  gem 'grenander', git: 'https://github.com/UAlbanyArchives/grenander', branch: 'main'
+  gem 'grenander', git: 'https://github.com/UAlbanyArchives/grenander', branch: 'blacklight_9'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
@@ -80,5 +80,5 @@ end
 gem 'rsolr', '>= 1.0', '< 3'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'jquery-rails'
-
+gem "json", "~> 2.10"
 
